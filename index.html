@@ -693,7 +693,16 @@ input.addEventListener("drop", event => {
     hideMessages();
   }
 });
+const BACKEND_API_URL = "https://gmshtiktok-1.onrender.com";
 
+async function sendUrlToBackend(videoUrl) {
+  const response = await fetch(`${BACKEND_API_URL}/api/info`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url: videoUrl })
+  });
+  return await response.json();
+}
 </script>
 
 </body>
