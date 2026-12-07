@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<link rel="icon" type="image/svg+xml" href="gmshtiktok-favicon.svg"
+  
+<title>GMSHTIKTOK - TikTok Video Downloader</title>
+<meta name="description" content="GMSHTIKTOK is a free TikTok video downloader website. Easily paste a TikTok video link and explore available download options.">
+<meta name="keywords" content="GMSHTIKTOK, TikTok video downloader, TikTok downloader, download TikTok videos, TikTok video download, free video downloader">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GMSHTIKTOK - TikTok Video Downloader">
+<meta property="og:description" content="GMSHTIKTOK is a free TikTok video downloader website. Paste a TikTok video link and explore available download options.">
+<meta property="og:site_name" content="GMSHTIKTOK">
+<meta property="og:image" content="https://raw.githubusercontent.com/siyamhoshenshanto97/GMSHTIKTOK/77bdd6e06dbadc04eb73ed09b46bc653fa8ad7fd/gmshtiktok-og-image">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --red: #fe2c55;
+  --dark: #171717;
+  --muted: #777;
+  --border: #eeeeee;
+  --bg: #f7f8fa;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  min-height: 100vh;
+}
+
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 17px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  max-width: 950px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+.status {
+  font-size: 11px;
+  background: #fff0f3;
+  color: var(--red);
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 720px;
+  margin: 45px auto;
+  padding: 0 17px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 6vw, 42px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  margin-bottom: 12px;
+}
+
+.hero h1 span {
+  color: var(--red);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.downloader {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.045);
+}
+
+.input-label {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.input-wrap:focus-within {
+  border-color: var(--red);
+}
+
+.input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 16px 12px;
+  font-size: 14px;
+}
+
+.paste-btn {
+  border: none;
+  background: #fff0f3;
+  color: var(--red);
+  font-weight: bold;
+  padding: 13px;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit;
+}
+
+.download-btn {
+  flex: 1;
+  border: none;
+  background: var(--red);
+  color: white;
+  border-radius: 11px;
+  padding: 15px;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.download-btn:active {
+  transform: scale(.98);
+}
+
+.clear-btn {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 11px;
+  padding: 0 20px;
+  color: #555;
+}
+
+.note {
+  margin-top: 13px;
+  font-size: 11px;
+  color: #999;
+  line-height: 1.6;
+}
+
+.result {
+  display: none;
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 16px;
+}
+
+.result h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.preview {
+  height: 180px;
+  background: #f5f5f5;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #888;
+  font-size: 13px;
+}
+
+.play {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--red);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.option {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 8px;
+  font-size: 12px;
+}
+
+.option.active {
+  border-color: var(--red);
+  color: var(--red);
+  background: #fff7f8;
+}
+
+.copy-btn {
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+  background: white;
+  color: #444;
+}
+
+.progress-box {
+  display: none;
+  margin-top: 18px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.progress-bg {
+  height: 7px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--red);
+  transition: width .2s;
+}
+
+.message {
+  display: none;
+  margin-top: 15px;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.error {
+  color: #bd263d;
+  background: #fff0f2;
+}
+
+.success {
+  color: #16834a;
+  background: #edfff5;
+}
+
+.ad-box {
+  margin-top: 22px;
+  min-height: 85px;
+  border: 1px dashed #ddd;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 12px;
+  background: #fff;
+}
+
+.legal {
+  margin-top: 22px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.legal h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.legal p {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 14px;
+}
+
+.legal-links a {
+  color: var(--red);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+footer {
+  margin-top: 40px;
+  background: white;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 27px 15px;
+}
+
+.footer-logo {
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 9px;
+}
+
+.footer-logo span {
+  color: var(--red);
+}
+
+footer p {
+  font-size: 11px;
+  color: #999;
+  line-height: 1.8;
+}
+
+footer a {
+  color: var(--red);
+  text-decoration: none;
+}
+
+@media(max-width:480px) {
+  main {
+    margin-top: 30px;
+  }
+
+  .downloader {
+    padding: 18px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">GMSH<span>TIKTOK</span></div>
+    <div class="status">FRONTEND DEMO</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>TikTok Video <span>Downloader</span></h1>
+    <p>Paste your TikTok video link below to try the downloader interface.</p>
+  </section>
+
+  <section class="downloader">
+
+    <label class="input-label" for="videoUrl">TikTok Video URL</label>
+
+    <div class="input-wrap">
+      <input
+        type="url"
+        id="videoUrl"
+        placeholder="Paste TikTok video link here..."
+        autocomplete="off"
+      >
+      <button class="paste-btn" type="button" onclick="pasteLink()">PASTE</button>
+    </div>
+
+    <div class="actions">
+      <button class="download-btn" type="button" onclick="startDownload()">
+        ↓ Download Video
+      </button>
+      <button class="clear-btn" type="button" onclick="clearInput()">Clear</button>
+    </div>
+
+    <p class="note">
+      Use only videos you own or have permission to download.
+      Actual downloading requires a compatible backend service.
+    </p>
+
+    <div class="message error" id="errorMsg"></div>
+
+    <div class="result" id="result">
+      <h3>Video Preview</h3>
+
+      <div class="preview">
+        <div class="play">▶</div>
+        <span>Preview demo — video not loaded</span>
+      </div>
+
+      <div class="options">
+        <button class="option active" type="button" onclick="selectOption(this)">
+          Normal Download
+        </button>
+        <button class="option" type="button" onclick="selectOption(this)">
+          HD Download
+        </button>
+        <button class="option" type="button" onclick="selectOption(this)">
+          Without Watermark
+        </button>
+        <button class="option" type="button" onclick="selectOption(this)">
+          4K Premium
+        </button>
+      </div>
+
+      <button class="copy-btn" type="button" onclick="copyLink()">
+        Copy Video Link
+      </button>
+
+      <div class="progress-box" id="progressBox">
+        <div class="progress-info">
+          <span>Demo Progress</span>
+          <span id="percent">0%</span>
+        </div>
+        <div class="progress-bg">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="message success" id="successMsg">
+        Demo completed. Real video downloading is not connected yet.
+      </div>
+    </div>
+
+  </section>
+
+  <div class="ad-box">
+    Advertisement Space
+  </div>
+
+  <section class="legal">
+    <h3>Important Disclaimer</h3>
+    <p>
+      GMSHTIKTOK is an independent project. Users should download
+      only their own videos or content they are authorized to use.
+      Users are responsible for copyright compliance and how
+      downloaded content is used. Respect TikTok's terms and
+      applicable laws.
+    </p>
+
+    <div class="legal-links">
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms of Service</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+  </section>
+
+  <section class="legal" id="privacy">
+    <h3>Privacy Policy</h3>
+    <p>
+      This frontend demo does not send video URLs to a download
+      server. A future backend may process submitted links.
+      The final privacy policy must explain what data is collected,
+      how it is used, and how long it is retained.
+    </p>
+  </section>
+
+  <section class="legal" id="terms">
+    <h3>Terms of Service</h3>
+    <p>
+      By using this website, you agree to use it lawfully and
+      respect copyright and third-party platform rules.
+      Do not use the service to infringe another person's rights.
+    </p>
+  </section>
+
+  <section class="legal" id="contact">
+    <h3>Contact Us</h3>
+    <p>
+      For support and questions, contact:
+      <a href="mailto:gmshtiktok@gmail.com">gmshtiktok@gmail.com</a>
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">GMSH<span>TIKTOK</span></div>
+  <p>Simple. Modern. Easy to use.</p>
+  <p>© 2026 GMSHTIKTOK. All rights reserved.</p>
+  <p>Support: <a href="mailto:gmshtiktok@gmail.com">gmshtiktok@gmail.com</a></p>
+</footer>
+
+<script>
+
+/* INPUT ELEMENT */
+const input = /** @type {HTMLInputElement} */ (
+  document.getElementById("videoUrl")
+);
+
+/* CHECK TIKTOK URL */
+/**
+ * @param {string} value
+ * @returns {boolean}
+ */
+function isTikTokUrl(value) {
+  try {
+    const url = new URL(value);
+    return /(^|\.)tiktok\.com$/i.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/* PASTE BUTTON
+   Popup intentionally removed.
+   User can long-press the input and choose Paste.
+*/
+function pasteLink() {
+  hideMessages();
+  input.focus();
+}
+
+/* CLEAR BUTTON */
+function clearInput() {
+  input.value = "";
+
+  document.getElementById("result").style.display = "none";
+  document.getElementById("progressBox").style.display = "none";
+  document.getElementById("progressFill").style.width = "0%";
+  document.getElementById("percent").textContent = "0%";
+
+  hideMessages();
+}
+
+/* HIDE MESSAGES */
+function hideMessages() {
+  document.getElementById("errorMsg").style.display = "none";
+  document.getElementById("successMsg").style.display = "none";
+}
+
+/* SHOW ERROR */
+/**
+ * @param {string} message
+ */
+function showError(message) {
+  const box = document.getElementById("errorMsg");
+  box.textContent = message;
+  box.style.display = "block";
+}
+
+/* DOWNLOAD BUTTON */
+function startDownload() {
+  hideMessages();
+
+  const value = input.value.trim();
+
+  if (!value) {
+    showError("Please paste a TikTok video link first.");
+    input.focus();
+    return;
+  }
+
+  if (!isTikTokUrl(value)) {
+    showError("Invalid link. Please enter a valid TikTok URL.");
+    return;
+  }
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("progressBox").style.display = "block";
+  document.getElementById("successMsg").style.display = "none";
+
+  let progress = 0;
+
+  const fill = document.getElementById("progressFill");
+  const percent = document.getElementById("percent");
+
+  fill.style.width = "0%";
+  percent.textContent = "0%";
+
+  const timer = setInterval(() => {
+    progress += 5;
+
+    fill.style.width = progress + "%";
+    percent.textContent = progress + "%";
+
+    if (progress >= 100) {
+      clearInterval(timer);
+      document.getElementById("successMsg").style.display = "block";
+    }
+  }, 100);
+}
+
+/* DOWNLOAD OPTIONS */
+/**
+ * @param {HTMLButtonElement} button
+ */
+function selectOption(button) {
+  document.querySelectorAll(".option").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+
+/* COPY VIDEO LINK */
+async function copyLink() {
+  const text = input.value.trim();
+
+  if (!text) {
+    alert("No video link available to copy.");
+    return;
+  }
+
+  try {
+    if (!navigator.clipboard || !window.isSecureContext) {
+      throw new Error("Clipboard unavailable");
+    }
+
+    await navigator.clipboard.writeText(text);
+    alert("Link copied successfully!");
+
+  } catch {
+    // No deprecated execCommand. Let the user copy manually.
+    window.prompt("Copy your video link:", text);
+  }
+}
+
+/* INPUT EVENTS */
+input.addEventListener("input", () => {
+  hideMessages();
+});
+
+/* DRAG AND DROP */
+input.addEventListener("dragover", event => {
+  event.preventDefault();
+});
+
+input.addEventListener("drop", event => {
+  event.preventDefault();
+
+  const text = event.dataTransfer?.getData("text");
+
+  if (text) {
+    input.value = text.trim();
+    hideMessages();
+  }
+});
+
+</script>
+
+</body>
+</html>
